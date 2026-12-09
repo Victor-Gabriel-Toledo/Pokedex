@@ -50,15 +50,30 @@ pokeApi.getPokemons = (offset = 0, limit = 5) => {
         .catch((error) => console.error(error))   
 }
 
+// Nome e URL dos Pokémon, numa única requisição (usada pela busca)
+pokeApi.getAllPokemonNames = (limit = 151) => {
+    const url = `https://pokeapi.co/api/v2/pokemon?offset=0&limit=${limit}`
+    return fetch(url)
+        .then((response) => response.json())
+        .then((jsonBody) => jsonBody.results)
+}
+
 pokeApi.getPokemonsEggGroups = (url) => {
     return fetch(url)
         .then((response) => response.json())
 }
 
 pokeApi.getPokemonByName = (name) => {
-    const url = `https://pokeapi.co/api/v2/pokemon/${name}/`
+    const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}/`
     return fetch(url)
-        .then((response) => response.json())
+        .then((response) => {
+            if (!response.ok) {
+                const error = new Error(`Pokémon "${name}" not found`)
+                error.notFound = true
+                throw error
+            }
+            return response.json()
+        })
         .then((breeding) => {
             const pokemon = convertPokeApiDetailToPokemon(breeding)
 
