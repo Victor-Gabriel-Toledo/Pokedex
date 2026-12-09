@@ -60,6 +60,23 @@
 
         </main>
 
+        <section class="not-found" aria-labelledby="notFoundTitle">
+            <button type="button" id="notFoundBall" class="not-found__ball pokeball" aria-label="Shake the Poké Ball"></button>
+            <h1 id="notFoundTitle" class="not-found__title">Pokémon not found</h1>
+            <p id="notFoundText" class="not-found__text" role="status"></p>
+
+            <form id="notFoundForm" class="not-found__form">
+                <label class="visually-hidden" for="notFoundInput">Pokémon name or number</label>
+                <input id="notFoundInput" type="text" placeholder="Name or number, like pikachu or 25" autocomplete="off" spellcheck="false">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="not-found__actions">
+                <a class="not-found__action" href="./index.html">Back to Pokédex</a>
+                <button type="button" id="notFoundRandom" class="not-found__action">Random Pokémon</button>
+            </div>
+        </section>
+
         <footer>
             <img class="logo__pokemon" src="./assets/image/images.png" alt="Logo Pokemon">
         </footer>
