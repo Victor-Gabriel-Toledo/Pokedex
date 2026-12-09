@@ -16,8 +16,25 @@
             <img id="logo" src="./assets/image/images.png" alt="Logo pokemon">
         </header>
 
+        <div class="search" role="search">
+            <label class="visually-hidden" for="searchInput">Search Pokémon</label>
+            <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" class="search__input" type="search" placeholder="Search by name or number" autocomplete="off" spellcheck="false">
+        </div>
+        <p id="searchStatus" class="search-status" aria-live="polite"></p>
+
         <ol id="pokemonList" class="pokemons">
         </ol>
+
+        <div id="emptyState" class="empty-state" role="status" hidden>
+            <div class="empty-state__ball pokeball" aria-hidden="true"></div>
+            <h2 id="emptyStateTitle" class="empty-state__title"></h2>
+            <p id="emptyStateText" class="empty-state__text"></p>
+            <button id="emptyStateClear" class="empty-state__button" type="button">Clear search</button>
+        </div>
 
         <div class="pagination">
             <button id="loadMoreButton" type="button">
