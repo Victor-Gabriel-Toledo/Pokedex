@@ -135,7 +135,7 @@ function loadPokemonDetail(name) {
                         <p class="label">${s.name}</p>
                         <p class="value">${s.value}</p>
                         <div class="bar">
-                            <div class="fill ${getStatsClass(s.value)}" style="width: ${s.value}%;"></div>
+                            <div class="fill ${getStatsClass(s.value)}" style="width: ${Math.min(s.value, 100)}%;"></div>
                         </div>
                     </li>
                 `).join(' ')}

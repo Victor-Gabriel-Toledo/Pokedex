@@ -264,6 +264,7 @@ h3 {
     height: 5px;
     background-color: #c7c2c2;
     border-radius: 10px;
+    overflow: hidden; /* nunca deixa o preenchimento passar da barra */
 }
 
 /* As barras "crescem" quando a aba Base Stats é aberta */
