@@ -268,7 +268,6 @@ h3 {
 
 /* As barras "crescem" quando a aba Base Stats é aberta */
 .fill {
-    max-width: 100%;
     height: 100%;
     border-radius: 10px;
     transform-origin: left;
@@ -307,6 +306,144 @@ footer {
 
 .high {
     background-color: rgb(95, 223, 95);
+}
+
+/* ---------- Tela de "Pokémon não encontrado" ---------- */
+
+.not-found {
+    display: none;
+}
+
+/* Fundo roxo (mesmo da listagem) no lugar das cores de tipo */
+.is-not-found {
+    --c1: #3a1c71;
+    --c2: #6a3093;
+}
+
+.is-not-found .header__content,
+.is-not-found main,
+.is-not-found footer {
+    display: none;
+}
+
+.is-not-found .not-found {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    animation: fadeUp 0.5s var(--ease-out) backwards;
+}
+
+.not-found__ball {
+    --size: 8rem;
+    margin-bottom: 0.75rem;
+    padding: 0;
+    cursor: pointer;
+    filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.3));
+    animation: wobble 2.6s ease-in-out infinite;
+}
+
+/* depois de um clique: balança mais rápido, duas vezes */
+.not-found__ball.is-wobbling {
+    animation: wobble 0.9s ease-in-out 2;
+}
+
+.not-found__ball:focus-visible,
+.not-found__action:focus-visible,
+.not-found__form button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.not-found__title {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.not-found__text {
+    max-width: 28rem;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.not-found__form {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 26rem;
+    margin-top: 0.5rem;
+}
+
+.not-found__form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1.1rem;
+    font-size: 1rem;
+    color: #222;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid transparent;
+    border-radius: 2rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.not-found__form input::placeholder {
+    color: #6b7280;
+}
+
+.not-found__form input:focus {
+    outline: none;
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.not-found__form button {
+    padding: 0.8rem 1.4rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #3a1c71;
+    background-color: #fff;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+.not-found__form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.not-found__action {
+    padding: 0.7rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-out), background-color 0.25s;
+}
+
+.not-found__action:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Celulares pequenos */
@@ -370,6 +507,11 @@ footer {
     footer {
         grid-column: 2;
         grid-row: 2;
+    }
+
+    .is-not-found .not-found {
+        grid-column: 1 / -1;
+        grid-row: 1 / -1;
     }
 }
 
